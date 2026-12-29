@@ -72,4 +72,4 @@ S(2000000) ≤ 4 (witness k = 800).
 ## AI assistance
 
 The search, computation and code were produced with AI assistance
-(Claude, Anthropic), declared here and in the submission.
+(Muse, Meta), declared here and in the submission.
