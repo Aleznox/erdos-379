@@ -1,0 +1,23 @@
+Erdos #379 census: S(n) = min_{0<k<n} max_p v_p(C(n,k)), 2 <= n <= 2000000
+
+Counts by value:
+S=1 count=1629432 first=2
+S=2 count=353235 first=9
+S=3 count=16759 first=256
+S=4 count=561 first=4375
+S=5 count=11 first=177152
+S=6 count=1 first=531456
+fnv1a of the S table (n=2..2000000, in order) = d4781c737ca1fd7b
+
+S=5 list: 177152 354304 524288 1048576 1179648 1449984 1594323
+1653376 1771561 1835008 1990656
+S=6 list: 531456
+
+Checkpoints (counts of S=1/2/3/4/5/6):
+n<=10000:   8149 / 1769 / 78 / 3
+n<=100000:  81340 / 17790 / 840 / 29
+n<=1000000: 814567 / 176773 / 8375 / 280 / 3 / 1
+n<=2000000: 1629432 / 353235 / 16759 / 561 / 11 / 1
+
+Control: n<=20000 gives 16257 / 3571 / 163 / 8 with first S=4 at
+4375, exactly David Balsa's VERIFIED table (submission qqo30x).
