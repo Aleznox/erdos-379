@@ -77,7 +77,7 @@ def max_exp_exact(m):
 import numpy as np
 
 DIGITSUM = {}
-for _p in (2, 3, 5, 7, 11, 13):
+for _p in (2, 3, 5, 7, 11, 13, 17):
     _x = np.arange(NMAX + 1, dtype=np.int64)
     _tab = np.zeros(NMAX + 1, dtype=np.int64)
     while _x.any():
@@ -89,7 +89,10 @@ for _p in (2, 3, 5, 7, 11, 13):
 def witness_at_most(n, t):
     """Return k with max_p v_p(C(n,k)) <= t, or None if there is none.
 
-    Only used for t >= 4, where p^(t+1) <= n forces p <= 13.
+    Only used for t >= 4 and n <= 2000000, where p^(t+1) <= n forces
+    p <= 17 (17^5 = 1419857 <= 2000000 < 19^5); DIGITSUM therefore
+    includes 17, so the witness test is exact, not an approximation
+    omitting p = 17.
     """
     ok = np.ones(n // 2, dtype=bool)  # index k-1
     for p, tab in DIGITSUM.items():

@@ -18,6 +18,7 @@ table 100-fold.
   This package builds directly on that frontier and reproduces it
   exactly as a control.
 - Cambie–Kovač–Tao for the theorem that S(n) is unbounded.
+- OEIS A400962 tabulates S(n) for n up to 10,000.
 - Searches on 2026-12-29 (erdosproblemaday #379 submissions, web,
   GitHub) located no table of S(n) beyond n = 20,000.
 
@@ -37,8 +38,13 @@ Exact S(n) for every 2 ≤ n ≤ 2,000,000 (`results.txt`):
 The eleven n with S(n) = 5 are 177152, 354304, 524288, 1048576,
 1179648, 1449984, 1594323, 1653376, 1771561, 1835008, 1990656;
 the unique n ≤ 2,000,000 with S(n) = 6 is 531456. No n in range
-has S(n) ≥ 7. FNV-1a hash of the full table (n = 2..2,000,000):
-`d4781c737ca1fd7b`, identical in two runs (4 and 2 threads).
+has S(n) ≥ 7. Standard 64-bit FNV-1a hash of the full table
+(n = 2..2,000,000, offset basis 14695981039346656037):
+`2a887fe0bf7f9465`. (Correction 2026-12-30: an earlier version used
+a truncated offset basis, one digit short, and reported
+`d4781c737ca1fd7b`; the census was re-run in full with the standard
+offset and every count, list and checkpoint reproduced exactly --
+only the hash changed.)
 
 ## Method
 

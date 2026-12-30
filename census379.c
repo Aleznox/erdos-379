@@ -86,7 +86,9 @@ int main(int argc, char **argv) {
     }
     long counts[16] = {0};
     int first[16]; for (int i = 0; i < 16; i++) first[i] = -1;
-    uint64_t h = 1469598103934665603ULL;
+    /* Standard 64-bit FNV-1a offset basis 14695981039346656037
+       (0xcbf29ce484222325); prime 1099511628211 (0x100000001b3). */
+    uint64_t h = 14695981039346656037ULL;
     for (int n = 2; n <= N; n++) {
         counts[S[n]]++;
         if (first[S[n]] < 0) first[S[n]] = n;

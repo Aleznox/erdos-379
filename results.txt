@@ -7,7 +7,11 @@ S=3 count=16759 first=256
 S=4 count=561 first=4375
 S=5 count=11 first=177152
 S=6 count=1 first=531456
-fnv1a of the S table (n=2..2000000, in order) = d4781c737ca1fd7b
+fnv1a (standard 64-bit, offset basis 14695981039346656037) of the
+S table (n=2..2000000, in order) = 2a887fe0bf7f9465
+[corrected 2026-12-30: earlier run used a truncated offset basis
+and reported d4781c737ca1fd7b; full re-run reproduced all counts,
+lists and checkpoints exactly, only the hash changed]
 
 S=5 list: 177152 354304 524288 1048576 1179648 1449984 1594323
 1653376 1771561 1835008 1990656
